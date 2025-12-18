@@ -2,6 +2,7 @@
 ## CI Pipeline reference
 *.github/workflows/docker-ci.yml*
 ```yaml
+# docs: https://github.com/unikort/public-workflows/wiki/Docker-CI
 name: "docker CI"
 
 on:
