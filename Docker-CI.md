@@ -3,7 +3,7 @@
 **.github/workflows/docker-ci.yaml**
 ```yaml
 # docs: https://github.com/unikort/public-workflows/wiki/Docker-CI
-name: "docker CI"
+name: "Docker CI"
 
 on:
   workflow_dispatch:
