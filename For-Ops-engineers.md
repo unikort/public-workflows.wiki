@@ -60,7 +60,7 @@ on:
 
 jobs:
   call:
-    uses: unikort/public-workflows/.github/workflows/docker-cd.yaml@master
+    uses: unikort/public-workflows/.github/workflows/docker-compose-cd.yaml@master
     secrets:
       CD_SSH_KEY: ${{ secrets.CD_SSH_KEY }}
 ```
