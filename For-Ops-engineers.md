@@ -1,10 +1,12 @@
-Основная логика CI/CD описана в Reusable Workflows в этом репозитории, но для вызова Reusable Workflows в вызывающих репозиториях всё равно нужно иметь небольшие пайплайны, которые принимают input и вызывают основные Reusable Workflows.
+Основная логика CI/CD вынесена в Reusable Workflows этого репозитория.
+Однако в каждом вызывающем репозитории всё равно необходим минимальный workflow, который принимает входные параметры и вызывает соответствующий Reusable Workflow.
 
-Чтобы не приходилось копипастить их руками в каждый репозиторий - нужно создать workflow templates на уровне GitHub Organization.
+Чтобы не дублировать такие workflow вручную в каждом репозитории, используются workflow templates на уровне GitHub Organization.
 
-[Официальная документация](https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates)
+Официальная документация:
+https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates
 
-Всё сводится к тому, что нужно репозиторий .github и директорию workflow-templates в нём. Все файлы, описанные ниже, нужно скопировать туда.
+В GitHub организации необходимо создать репозиторий `.github` и директорию `workflow-templates` внутри него. Все описанные ниже файлы должны быть размещены в этой директории.
 
 # Docker CI
 docker-ci.yaml
@@ -34,5 +36,40 @@ docker-ci.properties.json
     "name": "Docker CI",
     "description": "Docker CI workflow template.",
     "categories": [ "Dockerfile" ]
+}
+```
+
+# Docker Сompose CD
+docker-compose-cd.yaml
+```yaml
+# docs: https://github.com/unikort/public-workflows/wiki/Docker-Compose-CD
+name: "Docker Compose CD"
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: environment
+        required: true
+      image_tag:
+        description: "${IMAGE_TAG}. ignore if version hardcoded"
+        default: "vX.Y.Z-master"
+      runner:
+        description: "runner: self-hosted (with access to isolated network) or ubuntu-latest (external)"
+        default: "self-hosted"
+
+jobs:
+  call:
+    uses: unikort/public-workflows/.github/workflows/docker-cd.yaml@master
+    secrets:
+      CD_SSH_KEY: ${{ secrets.CD_SSH_KEY }}
+```
+
+docker-compose-cd.properties.json
+```json
+{
+    "name": "Docker Compose CD",
+    "description": "Docker Compose CD workflow template.",
+    "categories": [ "deployment" ]
 }
 ```
