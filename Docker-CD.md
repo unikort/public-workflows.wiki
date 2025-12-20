@@ -16,6 +16,6 @@ on:
 
 jobs:
   call-reusable-workflow:
-    uses: unikort/infra/.github/workflows/docker-cd.yml@master
+    uses: unikort/public-workflows/.github/workflows/docker-cd.yaml@master
     secrets: inherit
 ```
