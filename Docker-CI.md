@@ -30,11 +30,9 @@ jobs:
 ```
 
 ## Переменные
-[test](Environments)
-
 По стандарту, контекст сборки - `.` и докерфайл - `Dockerfile` в корне репозитория. Если необходимо переопределить эти значения, а также если требуется передать переменные окружения для сборки (`--build-arg`) - необходимо определить соответствующие переменные в GitHub Actions environments.
 
-В репозитории идём в **Settings -> Environments -> New environment**. Создаём окружение (например, `production` или `development`) -> **Add environment variable**. (Окружения могут быть общими с Docker CD пайплайном)
+Создать окружение в соответствии с [инструкцией](Environments).
 
 _(optional)_ `CI_DOCKER_CONTEXT`: контекст сборки (e.g. src/). Default: `.`\
 _(optional)_ `CI_DOCKERFILE`: путь до докерфайла (e.g. build/Dockerfile). Default: `Dockerfile`\
