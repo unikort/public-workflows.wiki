@@ -26,7 +26,6 @@ on:
 jobs:
   call-reusable-workflow:
     uses: unikort/public-workflows/.github/workflows/docker-ci.yaml@master
-    secrets: inherit
 ```
 
 ## Переменные
