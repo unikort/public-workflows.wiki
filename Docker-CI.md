@@ -4,29 +4,7 @@
 3. Публикация Docker image в GitHub Container Registry
 
 # Как использовать
-## Референс пайплайна
-Поместить этот файл в ***каждую ветку*** репозитория, откуда будет планироваться сборка.
-
-**.github/workflows/docker-ci.yaml**
-```yaml
-# docs: https://github.com/unikort/public-workflows/wiki/Docker-CI
-name: "Docker CI"
-
-on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: 'tag (keep vX.Y.Z to auto-increase Z number)'
-        required: true
-        default: 'vX.Y.Z'
-      environment:
-        description: 'environment (ignore if CI_ variables are not used)'
-        type: environment
-
-jobs:
-  call-reusable-workflow:
-    uses: unikort/public-workflows/.github/workflows/docker-ci.yaml@master
-```
+Добавить пайплайн в репозиторий в соответствии с [**инструкцией**](Import workflow).
 
 ## Переменные
 По стандарту, контекст сборки - `.` и докерфайл - `Dockerfile` в корне репозитория. Если необходимо переопределить эти значения, а также если требуется передать переменные окружения для сборки (`--build-arg`) - необходимо определить соответствующие переменные в GitHub Actions environments.
