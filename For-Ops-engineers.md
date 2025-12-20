@@ -24,7 +24,7 @@ on:
         type: environment
 
 jobs:
-  call-reusable-workflow:
+  call:
     uses: unikort/public-workflows/.github/workflows/docker-ci.yaml@master
 ```
 
@@ -33,12 +33,6 @@ docker-ci.properties.json
 {
     "name": "Docker CI",
     "description": "Docker CI workflow template.",
-    "categories": [
-        "continuous-integration",
-        "Dockerfile"
-    ],
-    "filePatterns": [
-        "Dockerfile",
-    ]
+    "categories": [ "Dockerfile" ]
 }
 ```
