@@ -5,8 +5,8 @@
 
 Примеры:
 
-<img width="375" alt="image" src="https://github.com/user-attachments/assets/ab200668-ebdd-4aa8-92b7-f3cfd129fb52" />
 <img width="375" alt="image" src="https://github.com/user-attachments/assets/33f5f89a-a169-45a0-9753-2462f2aea43a" />
+<img width="375" alt="image" src="https://github.com/user-attachments/assets/ab200668-ebdd-4aa8-92b7-f3cfd129fb52" />
 <img width="375" alt="image" src="https://github.com/user-attachments/assets/70cacece-6cb8-43b6-8302-36efe3e52fe6" />
 
 Если в репозитории есть несколько пайплайнов, использующих окружения, то нормальной практикой будет делать окружения, включающие в себя переменные для разных пайплайнов.
