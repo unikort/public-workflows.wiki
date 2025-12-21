@@ -7,7 +7,15 @@
 # Как настроить
 Добавить пайплайн в репозиторий в соответствии с [инструкцией](Import-workflow).
 
-## Переменные
+## Переменные и секреты
+### Секреты (repository-wide)
+
+`CD_SSH_KEY`: приватный SSH ключ.
+
+### Переменные (repository-wide)
+_(optional)_ `CD_RUNNER`: GitHub Actions runner to use (`self-hosed`/`ubuntu-latest`). Default: `self-hosted`
+
+### Переменные ([deployment environments](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments))
 Создать окружение в соответствии с [инструкцией](Environments).
 
 `CD_SERVER`: адрес сервера (DNS/IP). Сервер должен быть доступен для ранера (стоит учитывать при выборе ранера).\
@@ -17,8 +25,4 @@ _(optional)_ `CD_SSH_USER`: user to connect under.  Default: `worker`\
 _(optional)_ `CD_SSH_OPTS`: additional SSH options. Default: `-o StrictHostKeyChecking=no`
 <!-- _(optional)_ `CD_RUNNER`:      Actions runner to use.  Default: "self-hosted" -->
 
-## Секреты
-> [!IMPORTANT]
-> Секреты должны храниться на уровне репозитория, **не** в environent.
 
-`CD_SSH_KEY`: приватный SSH ключ.
