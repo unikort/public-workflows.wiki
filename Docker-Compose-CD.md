@@ -20,7 +20,7 @@ _(optional)_ `CD_RUNNER`: GitHub Actions runner to use (`self-hosed`/`ubuntu-lat
 
 `CD_SERVER`: адрес сервера (DNS/IP). Сервер должен быть доступен для ранера (стоит учитывать при выборе ранера).\
 `CD_COMPOSE_FILE`: путь до `.yaml` файла для docker compose.\
-_(optional)_ `CD_VOLUMES_DIR`: путь к директории, которая будет скопирована на сервер рядом с compose файлом. Эта директория приводится к виду, в котором она находится в репозитории, так что она не предназначена для записи туда чего-то в рантайме. Она нужна для статичных конфигов и импортируемых файлов.\
+_(optional)_ `CD_VOLUMES_DIR`: путь к директории, которая будет скопирована на сервер рядом с compose файлом. При каждом деплое эта директория приводится к виду, в котором она находится в репозитории, так что она не предназначена для записи туда чего-то в рантайме. Она нужна для статичных конфигов и импортируемых файлов.\
 _(optional)_ `CD_SSH_USER`: user to connect under.  Default: `worker`\
 _(optional)_ `CD_SSH_OPTS`: additional SSH options. Default: `-o StrictHostKeyChecking=no`
 <!-- _(optional)_ `CD_RUNNER`:      Actions runner to use.  Default: "self-hosted" -->
