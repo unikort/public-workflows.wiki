@@ -23,3 +23,6 @@
 Выбираем *Selected branches and tags*, потом *Add deployment branch or tag rule*
 
 Тут нужно указать, из каких веток можно запускать пайплайн для этой среды. Можно указывать паттерн, например, `ref*` для всех веток, начинающихся на `ref`.
+
+# Repository-wide переменные
+Переменные из environments имеют более высокий приоритет, чем Repository-wide переменные, но в некоторых случаях нужно определять переменные на уровне репозитория (например, `CD_RUNNER` в **Docker Compose CD**). Делается это в **Repository** -> **Settings** -> **Secrets and variables** -> **Actions**.
