@@ -52,11 +52,8 @@ on:
         type: environment
         required: true
       image_tag:
-        description: "${IMAGE_TAG}. ignore if version hardcoded"
+        description: "${IMAGE_TAG} (ignore if version hardcoded)"
         default: "vX.Y.Z-master"
-      runner:
-        description: "runner: self-hosted (with access to isolated network) or ubuntu-latest (external)"
-        default: "self-hosted"
 
 jobs:
   call:
