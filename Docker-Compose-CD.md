@@ -28,5 +28,6 @@ _(optional)_ `CD_SSH_OPTS`: additional SSH options. Default: `-o StrictHostKeyCh
 # Как использовать
 <img width="323" height="324" alt="image" src="https://github.com/user-attachments/assets/3abb511a-0aff-47dd-a441-f959f5ab26ac" />
 
-`Branch`: выбранная ветка должна содержать `.yaml` для docker compose в актуальном виде.\
+`Branch`: выбранная ветка должна содержать `.yaml` для docker compose в актуальном виде.
+
 `IMAGE_TAG`: эта переменная будет подставлена в compose файл на место конструкции `${IMAGE_TAG}` *(например, `image: repo/backend:${IMAGE_TAG}`)*. Это позволяет динамически подставлять версию образа без необходимости хардкодить её в compose.yaml. Если такая конструкция не используется - можно проигнорировать эту переменную, она никуда не подставится.
