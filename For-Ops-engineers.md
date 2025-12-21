@@ -52,7 +52,7 @@ on:
         type: environment
         required: true
       image_tag:
-        description: "${IMAGE_TAG} (ignore if version hardcoded)"
+        description: "IMAGE_TAG (ignore if version hardcoded)"
         default: "vX.Y.Z-master"
 
 jobs:
