@@ -1,7 +1,7 @@
 [**GitHub Actions Environments**](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments) - способ переопределять переменные для CI/CD пайплайнов в разных средах.
 
 ## Нейминг и концепции
-Название среды должно быть ёмким им понятным. Оно может содержать окружение (`production`/`development`), название ветки (`master`/`dev`), эндпоинт (`app.unicort.ru`/`app-dev.unicort.ru`) или сервер (`docker.unicort.ru`/`docker.dev.unicort.ru`).
+Название среды должно быть ёмким им понятным. Оно может содержать окружение (`production`/`development`), название ветки (`master`/`dev`), эндпоинт (`app.example.org`/`app-dev.example.org`) или сервер (`docker.prod.example.org`/`docker.dev.example.org`).
 
 Примеры:
 
