@@ -70,3 +70,32 @@ docker-compose-cd.properties.json
     "categories": [ "deployment" ]
 }
 ```
+
+# NodeJS Yandex S3
+nodejs-yandex-s3.yaml
+```yaml
+# docs: https://github.com/unikort/public-workflows/wiki/NodeJS-Yandex-S3
+name: "NodeJS Yandex S3"
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: environment
+        required: true
+
+jobs:
+  call:
+    uses: unikort/public-workflows/.github/workflows/nodejs-yandex-s3.yaml@master
+    secrets:
+      S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+```
+
+nodejs-yandex-s3.properties.json
+```json
+{
+    "name": "NodeJS Yandex S3",
+    "description": "NodeJS Yandex S3 workflow template.",
+    "categories": [ "JavaScript" ]
+}
+```
