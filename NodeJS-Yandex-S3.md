@@ -12,10 +12,13 @@
 
 `S3_SECRET_ACCESS_KEY`: секретный ключ
 
+### Переменные (repository-wide)
+
+`S3_ACCESS_KEY_ID`: идентификатор ключа
+
 ### Переменные ([deployment environments](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments))
 Создать окружение в соответствии с [инструкцией](Environments).
 
-`S3_ACCESS_KEY_ID`: идентификатор ключа\
 `NODE_VERSION`: версия NodeJS (e.g. 25)\
 `INSTALL_COMMAND`: команда для установки зависимостей (e.g. yarn install)\
 `BUILD_COMMAND`: команда для сборки статики (e.g. yarn run build:dev)\
