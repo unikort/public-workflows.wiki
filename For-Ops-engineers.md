@@ -46,8 +46,7 @@ docker-ci-cd.properties.json
 ```json
 {
     "name": "Docker CI (/CD)",
-    "description": "Сборка, публикация и опциональный деплой docker образа",
-    "categories": [ "Dockerfile" ]
+    "description": "Сборка, публикация и опциональный деплой docker образа"
 }
 ```
 
@@ -80,8 +79,7 @@ docker-compose-cd.properties.json
 ```json
 {
     "name": "Docker Compose CD",
-    "description": "Деплой docker compose сервиса с возможностью выбора конкретного тега",
-    "categories": [ "deployment" ]
+    "description": "Деплой docker compose сервиса с возможностью выбора конкретного тега"
 }
 ```
 
@@ -109,7 +107,6 @@ nodejs-yandex-s3.properties.json
 ```json
 {
     "name": "NodeJS Yandex S3",
-    "description": "NodeJS Yandex S3 workflow template.",
-    "categories": [ "JavaScript" ]
+    "description": "Сборка NodeJS фронтенда и деплой его в Yandex Cloud Object Storage"
 }
 ```
