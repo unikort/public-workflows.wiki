@@ -8,11 +8,12 @@ https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-tem
 
 В GitHub организации необходимо создать репозиторий `.github` и директорию `workflow-templates` внутри него. Все описанные ниже файлы должны быть размещены в этой директории.
 
-# Docker CI
-docker-ci.yaml
+# Docker CI (/CD)
+docker-ci-cd.yaml
 ```yaml
 # docs: https://github.com/unikort/public-workflows/wiki/Docker-CI
-name: "Docker CI"
+# docs: https://github.com/unikort/public-workflows/wiki/Docker-Compose-CD
+name: "docker CI (/CD)"
 
 on:
   workflow_dispatch:
@@ -21,20 +22,31 @@ on:
         description: 'tag (keep vX.Y.Z to auto-increase Z number)'
         required: true
         default: 'vX.Y.Z'
+      confirm_deploy:
+        description: 'Deploy after build'
+        type: boolean
       environment:
-        description: 'environment (ignore if CI_ variables are not used)'
         type: environment
 
 jobs:
-  call:
+  call-ci:
     uses: unikort/public-workflows/.github/workflows/docker-ci.yaml@master
+
+  call-cd:
+    if: inputs.confirm_deploy
+    needs: call-ci
+    uses: unikort/public-workflows/.github/workflows/docker-compose-cd.yaml@master
+    secrets:
+      CD_SSH_KEY: ${{ secrets.CD_SSH_KEY }}
+    with:
+      image_tag: ${{ needs.call-ci.outputs.version }}
 ```
 
-docker-ci.properties.json
+docker-ci-cd.properties.json
 ```json
 {
-    "name": "Docker CI",
-    "description": "Docker CI workflow template.",
+    "name": "Docker CI (/CD)",
+    "description": "Сборка, публикация и опциональный деплой docker образа",
     "categories": [ "Dockerfile" ]
 }
 ```
@@ -43,7 +55,7 @@ docker-ci.properties.json
 docker-compose-cd.yaml
 ```yaml
 # docs: https://github.com/unikort/public-workflows/wiki/Docker-Compose-CD
-name: "Docker Compose CD"
+name: "docker compose CD"
 
 on:
   workflow_dispatch:
@@ -56,17 +68,19 @@ on:
         default: "vX.Y.Z-master"
 
 jobs:
-  call:
+  call-cd:
     uses: unikort/public-workflows/.github/workflows/docker-compose-cd.yaml@master
     secrets:
       CD_SSH_KEY: ${{ secrets.CD_SSH_KEY }}
+    with:
+      image_tag: ${{ inputs.image_tag }}
 ```
 
 docker-compose-cd.properties.json
 ```json
 {
     "name": "Docker Compose CD",
-    "description": "Docker Compose CD workflow template.",
+    "description": "Деплой docker compose сервиса с возможностью выбора конкретного тега",
     "categories": [ "deployment" ]
 }
 ```
